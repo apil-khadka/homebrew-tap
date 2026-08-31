@@ -1,0 +1,37 @@
+name: Test Homebrew tap
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  audit:
+    runs-on: macos-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Update Homebrew
+        run: brew update
+
+      - name: Audit formulae
+        shell: bash
+        run: |
+          set -euo pipefail
+          if find Formula -maxdepth 1 -type f -name '*.rb' -print -quit | grep -q .; then
+            brew audit --strict --online Formula/*.rb
+          else
+            echo "No formulae to audit."
+          fi
+
+      - name: Audit casks
+        shell: bash
+        run: |
+          set -euo pipefail
+          if find Casks -maxdepth 1 -type f -name '*.rb' -print -quit | grep -q .; then
+            brew audit --cask --strict --online Casks/*.rb
+          else
+            echo "No casks to audit."
+          fi
+
