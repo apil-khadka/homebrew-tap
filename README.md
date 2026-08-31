@@ -40,6 +40,8 @@ Formulae and casks in this repository will point to versioned GitHub Releases fr
 ## Available applications
 
 - `gazebreak` — GazeBreak, an Apple Silicon macOS menu-bar timer for screen breaks.
-- `privylock` — PrivyLock, an Apple Silicon macOS menu-bar app locker.
+- `privylock` — PrivyLock, a universal macOS menu-bar app locker.
 
-The current releases are arm64-only. Future releases may expand hardware support as the application repositories publish additional builds.
+GazeBreak's current release is arm64-only. PrivyLock `v1.0.1` is a universal arm64/x86_64 release. Future releases may expand or change hardware support as the application repositories publish additional builds.
+
+The `Update application casks` workflow checks the latest stable releases daily and can also be started manually. It verifies downloaded checksums, updates cask metadata, and opens a pull request for review; draft, prerelease, and non-semver tags are ignored.
