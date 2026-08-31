@@ -7,6 +7,12 @@ cask "privylock" do
   desc "macOS menu-bar app locker using Touch ID or password authentication"
   homepage "https://github.com/apil-khadka/PrivyLock"
 
+  livecheck do
+    url "https://github.com/apil-khadka/PrivyLock/releases"
+    strategy :github_releases
+    regex(/^v?(\d+(?:\.\d+)+)$/i)
+  end
+
   depends_on macos: :monterey
 
   app "PrivyLock.app"

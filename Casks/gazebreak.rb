@@ -7,6 +7,12 @@ cask "gazebreak" do
   desc "Quiet macOS menu-bar timer for healthier screen breaks"
   homepage "https://github.com/apil-khadka/gazebreak"
 
+  livecheck do
+    url "https://github.com/apil-khadka/gazebreak/releases"
+    strategy :github_releases
+    regex(/^v?(\d+(?:\.\d+)+)$/i)
+  end
+
   depends_on arch: :arm64
   depends_on macos: :ventura
 
