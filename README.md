@@ -37,3 +37,9 @@ Replace `<github-username>` and `<app>` with the appropriate values.
 
 Formulae and casks in this repository will point to versioned GitHub Releases from their respective application repositories.
 
+## Available applications
+
+- `gazebreak` — GazeBreak, an Apple Silicon macOS menu-bar timer for screen breaks.
+- `privylock` — PrivyLock, an Apple Silicon macOS menu-bar app locker.
+
+The current releases are arm64-only. Future releases may expand hardware support as the application repositories publish additional builds.
