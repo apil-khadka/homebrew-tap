@@ -15,23 +15,15 @@ jobs:
       - name: Update Homebrew
         run: brew update
 
-      - name: Audit formulae
+      - name: Register checked-out tap
+        run: brew tap apil-khadka/tap "$GITHUB_WORKSPACE"
+
+      - name: Audit tap
         shell: bash
         run: |
           set -euo pipefail
-          if find Formula -maxdepth 1 -type f -name '*.rb' -print -quit | grep -q .; then
-            brew audit --strict --online Formula/*.rb
+          if find Formula Casks -maxdepth 2 -type f -name '*.rb' -print -quit | grep -q .; then
+            brew audit --strict --online --tap apil-khadka/tap
           else
-            echo "No formulae to audit."
+            echo "No formulae or casks to audit."
           fi
-
-      - name: Audit casks
-        shell: bash
-        run: |
-          set -euo pipefail
-          if find Casks -maxdepth 1 -type f -name '*.rb' -print -quit | grep -q .; then
-            brew audit --cask --strict --online Casks/*.rb
-          else
-            echo "No casks to audit."
-          fi
-
