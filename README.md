@@ -1,47 +1,91 @@
-# Personal Homebrew Tap
+# Apil Khadka's Homebrew Tap
 
-This is my personal [Homebrew](https://brew.sh/) tap for applications and software packages that I build and publish on GitHub.
+[![Test Homebrew tap](https://github.com/apil-khadka/homebrew-tap/actions/workflows/test.yml/badge.svg)](https://github.com/apil-khadka/homebrew-tap/actions/workflows/test.yml)
 
-## Installation
+This is the personal Homebrew tap for applications and software packages built and published by [Apil Khadka](https://github.com/apil-khadka).
 
-Add the tap:
+The GitHub repository is named `homebrew-tap`, so Homebrew exposes it as `apil-khadka/tap`.
+
+## Install the tap
 
 ```bash
-brew tap <github-username>/tap
+brew tap apil-khadka/tap
 ```
 
-Applications can then be installed by name:
+After adding the tap, install a package by name:
 
 ```bash
 brew install <app>
 ```
 
-macOS applications can be installed as casks:
+Install a macOS application with its cask:
 
 ```bash
 brew install --cask <app>
 ```
 
-The explicit tap-qualified form is also supported:
+You can also use the explicit tap-qualified form:
 
 ```bash
-brew install <github-username>/tap/<app>
+brew install apil-khadka/tap/<app>
 ```
-
-Replace `<github-username>` and `<app>` with the appropriate values.
-
-## Repository layout
-
-- `Formula/` is for CLI applications and other software packages distributed as Homebrew formulae.
-- `Casks/` is for macOS applications distributed as `.app`, `.dmg`, or `.pkg` packages.
-
-Formulae and casks in this repository will point to versioned GitHub Releases from their respective application repositories.
 
 ## Available applications
 
-- `gazebreak` — GazeBreak, an Apple Silicon macOS menu-bar timer for screen breaks.
-- `privylock` — PrivyLock, a universal macOS menu-bar app locker.
+### GazeBreak
 
-GazeBreak's current release is arm64-only. PrivyLock `v1.0.1` is a universal arm64/x86_64 release. Future releases may expand or change hardware support as the application repositories publish additional builds.
+GazeBreak is a quiet macOS menu-bar timer for healthier screen breaks.
 
-The `Update application casks` workflow checks the latest stable releases daily and can also be started manually. It verifies downloaded checksums, updates cask metadata, and opens a pull request for review; draft, prerelease, and non-semver tags are ignored.
+```bash
+brew install --cask gazebreak
+```
+
+- Current version: `0.1.0`
+- Requires macOS 13 or later
+- Current release: [GazeBreak v0.1.0](https://github.com/apil-khadka/gazebreak/releases/tag/v0.1.0)
+- Current release architecture: Apple Silicon (`arm64`)
+
+### PrivyLock
+
+PrivyLock is a macOS menu-bar app locker using Touch ID or Mac password authentication.
+
+```bash
+brew install --cask privylock
+```
+
+- Current version: `1.0.1`
+- Requires macOS 12 or later
+- Current release: [PrivyLock v1.0.1](https://github.com/apil-khadka/PrivyLock/releases/tag/v1.0.1)
+- Current release architecture: universal (`arm64` and `x86_64`)
+
+The current application releases are ad-hoc signed. macOS may require approval the first time an application is opened. Future releases should use Developer ID signing and notarization for a smoother Gatekeeper experience.
+
+## Repository layout
+
+- `Formula/` contains CLI applications and other software packages installed with `brew install`.
+- `Casks/` contains macOS applications distributed as `.app`, `.dmg`, or `.pkg` packages and installed with `brew install --cask`.
+- `.github/workflows/test.yml` validates the tap on macOS for pushes and pull requests.
+- `.github/workflows/update-casks.yml` checks for new stable application releases.
+- `scripts/update-casks.rb` updates release URLs, versions, architecture constraints, and SHA-256 checksums.
+
+Formulae and casks point to versioned GitHub Release assets in their respective application repositories. Checksums are pinned in each cask so the downloaded artifact must match the expected release asset.
+
+## Automatic cask updates
+
+The `Update application casks` workflow runs daily and can also be started manually. It:
+
+1. Reads the latest stable `vX.Y.Z` release from each application repository.
+2. Ignores drafts, prereleases, and experimental tags such as `self-v0.1.1`.
+3. Downloads each supported macOS artifact and verifies its SHA-256 checksum.
+4. Updates the relevant cask only when a release changes.
+5. Opens a pull request for review instead of changing `main` directly.
+
+Review and merge the generated pull request after the Homebrew validation workflow passes.
+
+## Security
+
+This repository uses Dependabot for GitHub Actions updates, secret scanning with push protection, and Homebrew validation in GitHub Actions. See [SECURITY.md](SECURITY.md) for vulnerability reporting instructions.
+
+## License
+
+The tap metadata, scripts, and repository configuration are licensed under the [MIT License](LICENSE). The applications distributed by this tap remain subject to the licenses of their respective application repositories.
