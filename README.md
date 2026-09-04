@@ -78,9 +78,9 @@ The `Update application casks` workflow runs daily and can also be started manua
 2. Ignores drafts, prereleases, and experimental tags such as `self-v0.1.1`.
 3. Downloads each supported macOS artifact and verifies its SHA-256 checksum.
 4. Updates the relevant cask only when a release changes.
-5. Opens a pull request for review instead of changing `main` directly.
+5. Commits verified cask updates directly to `main`.
 
-Review and merge the generated pull request after the Homebrew validation workflow passes.
+The workflow commits updates only after downloading the selected release asset and verifying its SHA-256 checksum.
 
 ## Security
 
