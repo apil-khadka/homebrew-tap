@@ -34,12 +34,16 @@ APPLICATIONS = [
     repository: "apil-khadka/gazebreak",
     assets: ["GazeBreak-macOS-universal.zip", "GazeBreak-macOS-arm64.zip"],
     universal_assets: ["GazeBreak-macOS-universal.zip"],
+    tag_pattern: /\A(?:self-)?v\d+\.\d+\.\d+\z/,
+    allow_prerelease: true,
   },
   {
     cask: "Casks/privylock.rb",
     repository: "apil-khadka/PrivyLock",
     assets: ["PrivyLock-macOS-universal.zip", "PrivyLock-macOS.zip"],
     universal_assets: ["PrivyLock-macOS-universal.zip", "PrivyLock-macOS.zip"],
+    tag_pattern: /\Av\d+\.\d+\.\d+\z/,
+    allow_prerelease: false,
   },
 ].freeze
 
@@ -70,17 +74,39 @@ def artifact_checksum(asset, checksum_asset)
   end
 end
 
+def release_version(tag)
+  tag.match(/\A(?:self-)?v(\d+(?:\.\d+)+)\z/).captures.first.split(".").map(&:to_i)
+end
+
+def latest_release(client, application)
+  releases = client.get("repos/#{application.fetch(:repository)}/releases?per_page=100")
+
+  releases.select do |release|
+    tag = release.fetch("tag_name")
+    next false unless tag.match?(application.fetch(:tag_pattern))
+    next false if release.fetch("draft")
+
+    application.fetch(:allow_prerelease) || !release.fetch("prerelease")
+  end.max_by do |release|
+    [
+      release_version(release.fetch("tag_name")),
+      release.fetch("prerelease") ? 0 : 1,
+      release.fetch("published_at", ""),
+    ]
+  end
+end
+
 client = GitHubClient.new(ENV.fetch("GH_TOKEN", ""))
 changed = false
 
 APPLICATIONS.each do |application|
-  release = client.get("repos/#{application.fetch(:repository)}/releases/latest")
-  tag = release.fetch("tag_name")
-
-  unless tag.match?(/\Av\d+\.\d+\.\d+\z/) && !release.fetch("draft") && !release.fetch("prerelease")
-    puts "Skipping #{application.fetch(:repository)}: latest release #{tag.inspect} is not a stable vX.Y.Z release."
+  release = latest_release(client, application)
+  unless release
+    puts "Skipping #{application.fetch(:repository)}: no matching release found."
     next
   end
+
+  tag = release.fetch("tag_name")
 
   assets = release.fetch("assets")
   asset = application.fetch(:assets).filter_map do |name|
@@ -97,11 +123,12 @@ APPLICATIONS.each do |application|
   path = application.fetch(:cask)
   content = File.read(path)
   original = content.dup
-  version = tag.delete_prefix("v")
+  version = tag.sub(/\A(?:self-)?v/, "")
   content.sub!(/^  version "[^"]+"$/, "  version \"#{version}\"")
   content.sub!(/^  sha256 "[a-f0-9]{64}"$/, "  sha256 \"#{checksum}\"")
   url_pattern = %r{https://github\.com/#{Regexp.escape(application.fetch(:repository))}/releases/download/[^/]+/[^"\n]+}
-  cask_url = "https://github.com/#{application.fetch(:repository)}/releases/download/v\#{version}/#{asset.fetch("name")}"
+  cask_tag_prefix = tag.delete_suffix(version)
+  cask_url = "https://github.com/#{application.fetch(:repository)}/releases/download/#{cask_tag_prefix}\#{version}/#{asset.fetch("name")}"
   content.sub!(url_pattern, cask_url)
 
   if application.fetch(:universal_assets).include?(asset.fetch("name"))

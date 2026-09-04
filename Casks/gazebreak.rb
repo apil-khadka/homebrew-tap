@@ -1,8 +1,8 @@
 cask "gazebreak" do
-  version "0.1.0"
-  sha256 "f6b741224660100a2a8cb6fdc056a67d283d954554d8b85bcf70b518829fd8ad"
+  version "0.1.5"
+  sha256 "5d226e1bf239b47638c26084f703e16a31d22ee8c96a9451d8ab8f3a6da8b0d8"
 
-  url "https://github.com/apil-khadka/gazebreak/releases/download/v#{version}/GazeBreak-macOS-arm64.zip"
+  url "https://github.com/apil-khadka/gazebreak/releases/download/self-v#{version}/GazeBreak-macOS-universal.zip"
   name "GazeBreak"
   desc "Quiet macOS menu-bar timer for healthier screen breaks"
   homepage "https://github.com/apil-khadka/gazebreak"
@@ -10,10 +10,13 @@ cask "gazebreak" do
   livecheck do
     url "https://github.com/apil-khadka/gazebreak/releases"
     strategy :github_releases
-    regex(/^v?(\d+(?:\.\d+)+)$/i)
+    regex(/^(?:self-)?v?(\d+(?:\.\d+)+)$/i)
   end
 
-  depends_on arch: :arm64
+  caveats <<~EOS
+    This self-signed build is experimental, not notarized, and not Gatekeeper-trusted.
+  EOS
+
   depends_on macos: :ventura
 
   app "GazeBreak.app"

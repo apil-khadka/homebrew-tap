@@ -40,10 +40,11 @@ GazeBreak is a quiet macOS menu-bar timer for healthier screen breaks.
 brew install --cask gazebreak
 ```
 
-- Current version: `0.1.0`
+- Current version: `0.1.5`
 - Requires macOS 13 or later
-- Current release: [GazeBreak v0.1.0](https://github.com/apil-khadka/gazebreak/releases/tag/v0.1.0)
-- Current release architecture: Apple Silicon (`arm64`)
+- Current release: [GazeBreak self-v0.1.5](https://github.com/apil-khadka/gazebreak/releases/tag/self-v0.1.5)
+- Current release architecture: universal (`arm64` and `x86_64`)
+- This is an experimental, self-signed build and is not Gatekeeper-trusted.
 
 ### PrivyLock
 
@@ -74,8 +75,8 @@ Formulae and casks point to versioned GitHub Release assets in their respective 
 
 The `Update application casks` workflow runs daily and can also be started manually. It:
 
-1. Reads the latest stable `vX.Y.Z` release from each application repository.
-2. Ignores drafts, prereleases, and experimental tags such as `self-v0.1.1`.
+1. Reads the highest matching release version from each application repository.
+2. Uses GazeBreak's `self-vX.Y.Z` experimental channel and stable `vX.Y.Z` releases for other applications.
 3. Downloads each supported macOS artifact and verifies its SHA-256 checksum.
 4. Updates the relevant cask only when a release changes.
 5. Commits verified cask updates directly to `main`.
