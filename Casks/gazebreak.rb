@@ -9,7 +9,13 @@ cask "gazebreak" do
 
   livecheck do
     url "https://github.com/apil-khadka/gazebreak/releases"
-    strategy :github_releases
+    strategy :github_releases do |json, regex|
+      json.filter_map do |release|
+        next if release["draft"]
+
+        release["tag_name"]&.[](regex, 1)
+      end
+    end
     regex(/^(?:self-)?v?(\d+(?:\.\d+)+)$/i)
   end
 
