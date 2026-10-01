@@ -1,6 +1,6 @@
 cask "privylock" do
-  version "1.0.1"
-  sha256 "8fe5daba69251fa8e415df7ea004880be853bb65a541bd80e6faa13e86cc8d65"
+  version "1.0.2"
+  sha256 "3d62d8f765192ddfd44f6dab29d04b351e89fe7f777a6d73c8a1646209f2bfb1"
 
   url "https://github.com/apil-khadka/PrivyLock/releases/download/v#{version}/PrivyLock-macOS.zip"
   name "PrivyLock"
