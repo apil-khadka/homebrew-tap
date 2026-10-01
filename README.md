@@ -40,9 +40,9 @@ GazeBreak is a quiet macOS menu-bar timer for healthier screen breaks.
 brew install --cask gazebreak
 ```
 
-- Current version: `0.1.5`
+- Current version: `0.1.6`
 - Requires macOS 13 or later
-- Current release: [GazeBreak self-v0.1.5](https://github.com/apil-khadka/gazebreak/releases/tag/self-v0.1.5)
+- Current release: [GazeBreak self-v0.1.6](https://github.com/apil-khadka/gazebreak/releases/tag/self-v0.1.6)
 - Current release architecture: universal (`arm64` and `x86_64`)
 - This is an experimental, self-signed build and is not Gatekeeper-trusted.
 
@@ -54,9 +54,9 @@ PrivyLock is a macOS menu-bar app locker using Touch ID or Mac password authenti
 brew install --cask privylock
 ```
 
-- Current version: `1.0.1`
+- Current version: `1.0.2`
 - Requires macOS 12 or later
-- Current release: [PrivyLock v1.0.1](https://github.com/apil-khadka/PrivyLock/releases/tag/v1.0.1)
+- Current release: [PrivyLock v1.0.2](https://github.com/apil-khadka/PrivyLock/releases/tag/v1.0.2)
 - Current release architecture: universal (`arm64` and `x86_64`)
 
 The current application releases are ad-hoc signed. macOS may require approval the first time an application is opened. Future releases should use Developer ID signing and notarization for a smoother Gatekeeper experience.
