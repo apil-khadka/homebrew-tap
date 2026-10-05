@@ -1,6 +1,6 @@
 cask "gazebreak" do
-  version "0.1.6"
-  sha256 "125e1a890ef8032aa3e987e6c4c37274806aca6849fd92107577b9da3f072924"
+  version "0.1.7"
+  sha256 "bfab81d75bc6173eebb279689af6eaf6e65111abbbd3a6bd182b753b2c5f5ad3"
 
   url "https://github.com/apil-khadka/gazebreak/releases/download/self-v#{version}/GazeBreak-macOS-universal.zip"
   name "GazeBreak"

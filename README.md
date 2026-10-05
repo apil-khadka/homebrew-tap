@@ -40,9 +40,9 @@ GazeBreak is a quiet macOS menu-bar timer for healthier screen breaks.
 brew install --cask gazebreak
 ```
 
-- Current version: `0.1.6`
+- Current version: `0.1.7`
 - Requires macOS 13 or later
-- Current release: [GazeBreak self-v0.1.6](https://github.com/apil-khadka/gazebreak/releases/tag/self-v0.1.6)
+- Current release: [GazeBreak self-v0.1.7](https://github.com/apil-khadka/gazebreak/releases/tag/self-v0.1.7)
 - Current release architecture: universal (`arm64` and `x86_64`)
 - This is an experimental, self-signed build and is not Gatekeeper-trusted.
 
